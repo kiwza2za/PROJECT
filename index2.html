@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Click Heart</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        background: #111;
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: floatUp 1.5s ease-out forwards;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+      }
+
+      .heart::before {
+        top: -10px;
+        left: 0;
+      }
+
+      .heart::after {
+        left: -10px;
+        top: 0;
+      }
+
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: rotate(45deg) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-100px) rotate(45deg) scale(1.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      document.addEventListener("click", function (e) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>
